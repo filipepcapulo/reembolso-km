@@ -6,8 +6,7 @@ sozinho, com base própria.
 
 > **Conferência fechada: sim** (23/12/2026). Base real (`xogeytehjlcowyfmhrmt`, organização "Filipe Capulo -
 > pessoal", conta do dono) com os dados iguais aos da origem (contagens, KM por mês e hashes por tabela); dono
-> logado com senha; motor da agenda instalado e sincronizando. **Notificação: em verificação** — o dono relatou o
-> teste recebido, mas a base ficou sem nenhum aparelho inscrito logo depois; o aviso diário só sai com aparelho inscrito. Detalhes em
+> logado com senha; motor da agenda instalado e sincronizando; iPhone inscrito (push da Apple) e teste recebido. Detalhes em
 > `MIGRACAO.md` (só nesta máquina, fora do git, junto com `backup/`).
 
 ## Peças
@@ -51,8 +50,8 @@ PDF** para mandar por e-mail/WhatsApp ou salvar em Arquivos. "Versão para impre
    pela conta dona da agenda; primeira sincronização trouxe as agendas de 12 a 23/12 sem apagar nada. O editor
    precisa estar na conta dona da agenda (o motor recusa outra conta); `diagnostico` mostra conta, endereço e tipo
    da chave sem revelá-la; `desinstalarMotor` remove gatilhos criados por engano em outra conta.
-2. **Notificação no iPhone**: conferir em Ajustes › Notificações neste aparelho se o iPhone aparece na lista; se não,
-   Ativar de novo e Enviar teste (em 23/12 a base ficou sem aparelho inscrito depois do teste).
+2. ~~Notificação no iPhone~~ — feito em 23/12: iPhone inscrito e push de teste recebido. Falta só observar o
+   primeiro aviso diário automático (sai na hora dos Ajustes, padrão 18h, quando houver agenda a classificar).
 3. O envio de e-mail padrão do Supabase é limitado a 2 e-mails por hora: se o link não chegar, esperar antes de
    pedir outro.
 
