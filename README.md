@@ -43,34 +43,18 @@ PDF** para mandar por e-mail/WhatsApp ou salvar em Arquivos. "Versão para impre
 
 ## O que falta para o dono
 
-1. **Criar o projeto Supabase** (o agente não pôde: a organização existente é compartilhada e está no limite de
-   projetos grátis, e criar uma organização nova ficou para aprovação do dono):
-   em supabase.com, na conta pessoal do dono, criar uma organização pessoal (plano Free) e nela o
-   projeto `reembolso-km`, região **South America (São Paulo)**. Depois, nesta pasta:
+1. **Entrar no CLI do Supabase com a conta do dono** (`supabase login`, abre o navegador). A organização pessoal
+   já existe ("Filipe Capulo - pessoal"), mas o token antigo do CLI só alcança a organização compartilhada e não
+   consegue criar o projeto nela. Depois do login: criar o projeto `reembolso-km` (Free, São Paulo) nessa
+   organização e rodar
    ```bash
    ./scripts/publicar-base.sh <ref-do-projeto> <seu-e-mail> <uuid-do-dono-no-PMO> backup/origem-...
    ```
-   (o comando com os valores exatos está em `MIGRACAO.md`, que fica só nesta máquina, fora do git)
-   ```bash
-   git add config.js && git commit -m "Base configurada" && git push
-   ```
-   O script aplica as migrações, fecha o cadastro, gera o par VAPID (a privada vai direto para os segredos),
-   publica a função, cria o dono, copia os dados, confere com a origem e grava o `config.js`.
-2. **Publicar o PWA** (o modo automático também não deixou o agente criar o repositório público):
-   ```bash
-   gh auth switch --user filipepcapulo
-   ```
-   ```bash
-   gh repo create filipepcapulo/reembolso-km --public --source . --remote origin --push
-   ```
-   ```bash
-   gh api -X POST repos/filipepcapulo/reembolso-km/pages -f 'source[branch]=main' -f 'source[path]=/'
-   ```
-   ```bash
-   gh auth switch --user filipecapulo-sk
-   ```
-   O repositório precisa ser público para o Pages grátis; o código não tem chave privada nem dado pessoal
-   (`backup/` e `MIGRACAO.md` ficam fora do git).
+   (comando com os valores exatos em `MIGRACAO.md`, só nesta máquina). O script aplica as migrações, fecha o
+   cadastro, gera o par VAPID (a privada vai direto para os segredos), publica a função, cria o dono, copia os
+   dados, confere com a origem e grava o `config.js`; depois, `git commit` + `git push` do `config.js`.
+2. O PWA já está no ar em `https://filipepcapulo.github.io/reembolso-km/` (mostra "base ainda não configurada" até o
+   passo 1).
 3. **Motor da Google Agenda**: no editor do Apps Script "App Reembolso KM" › Configurações do projeto ›
    Propriedades do script, criar `RKM_SUPABASE_URL` (`https://<ref>.supabase.co`) e `RKM_SUPABASE_KEY` (Supabase ›
    Project Settings › API Keys › chave secreta / `service_role`). Publicar o código novo (`motor/Código.js`, com
