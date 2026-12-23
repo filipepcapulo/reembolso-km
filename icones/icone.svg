@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" fill="#1b5e20"/>
+  <path d="M256 92c-62 0-112 49-112 110 0 78 94 176 104 186a11 11 0 0 0 16 0c10-10 104-108 104-186 0-61-50-110-112-110z" fill="#fff"/>
+  <circle cx="256" cy="202" r="44" fill="#1b5e20"/>
+  <text x="256" y="462" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="64" fill="#fff" letter-spacing="6">KM</text>
+</svg>

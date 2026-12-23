@@ -1,0 +1,9 @@
+backup/
+node_modules/
+.env*
+supabase/.temp/
+supabase/.branches/
+*.log
+.DS_Store
+config.local.js
+MIGRACAO.md
