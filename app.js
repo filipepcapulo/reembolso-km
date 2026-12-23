@@ -603,7 +603,7 @@
           const { error } = await sb.auth.signInWithPassword({ email: l.email, password: f.senha });
           if (error) throw new Error(/invalid login/i.test(error.message) ? 'E-mail ou senha incorretos.' : traduzir(error));
         } else {
-          const { error } = await sb.auth.signInWithOtp({ email: l.email, options: { shouldCreateUser: false } });
+          const { error } = await sb.auth.signInWithOtp({ email: l.email, options: { shouldCreateUser: false, emailRedirectTo: location.origin + location.pathname } });
           if (error) throw new Error(/signups? not allowed|not found|otp_disabled/i.test(error.message + ' ' + (error.code || '')) ? 'Este e-mail não tem acesso a este app.'
             : /rate limit|security purposes/i.test(error.message) ? 'Muitos pedidos de código. Aguarde alguns minutos e tente de novo (ou use o último código recebido).' : traduzir(error));
           l.etapa = 'codigo';

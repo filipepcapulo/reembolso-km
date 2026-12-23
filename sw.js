@@ -4,7 +4,7 @@
 importScripts('config.js');
 try { if (/^(localhost|127\.0\.0\.1)$/.test(self.location.hostname)) importScripts('config.local.js'); } catch (e) { /* sem config local */ }
 
-const CACHE = 'rkm-v2';
+const CACHE = 'rkm-v3';
 const ESTADO = 'rkm-estado'; // guarda o endpoint da inscrição atual (para o pushsubscriptionchange)
 const CASCA = ['./', 'estilos.css', 'app.js', 'relatorio.js', 'config.js', 'vendor/supabase.js', 'manifest.webmanifest', 'icones/icone-192.png'];
 
