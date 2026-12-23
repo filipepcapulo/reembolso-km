@@ -4,10 +4,9 @@ App pessoal de reembolso de quilometragem: lê a Google Agenda, você marca cada
 remoto/interno ou ignorada, e no fim do mês gera o PDF de reembolso. Nasceu como módulo do app PMO e agora vive
 sozinho, com base própria.
 
-> **Conferência fechada: sim** (23/12/2026) para os **dados**: a base real (`xogeytehjlcowyfmhrmt`, organização
-> "Filipe Capulo - pessoal", conta do dono) recebeu 463 agendas, 16 clientes, 1 config e 6 relatórios, com
-> contagens, KM por mês e hashes por tabela iguais aos da origem. Ainda **não confirmado pelo dono**: primeiro
-> login no iPhone e push de teste — ver [O que falta](#o-que-falta-para-o-dono). Detalhes em
+> **Conferência fechada: sim** (23/12/2026). Base real (`xogeytehjlcowyfmhrmt`, organização "Filipe Capulo -
+> pessoal", conta do dono) com os dados iguais aos da origem (contagens, KM por mês e hashes por tabela); dono
+> logado com senha; motor da agenda instalado e sincronizando; push de teste recebido no iPhone. Detalhes em
 > `MIGRACAO.md` (só nesta máquina, fora do git, junto com `backup/`).
 
 ## Peças
@@ -51,8 +50,7 @@ PDF** para mandar por e-mail/WhatsApp ou salvar em Arquivos. "Versão para impre
    pela conta dona da agenda; primeira sincronização trouxe as agendas de 12 a 23/12 sem apagar nada. O editor
    precisa estar na conta dona da agenda (o motor recusa outra conta); `diagnostico` mostra conta, endereço e tipo
    da chave sem revelá-la; `desinstalarMotor` remove gatilhos criados por engano em outra conta.
-2. **Instalar no iPhone e ativar a notificação** (passos acima) e tocar em "Enviar teste". Nenhum push real foi
-   entregue a um aparelho ainda.
+2. ~~Instalar no iPhone e ativar a notificação~~ — feito em 23/12: push de teste recebido.
 3. O envio de e-mail padrão do Supabase é limitado a 2 e-mails por hora: se o link não chegar, esperar antes de
    pedir outro.
 
