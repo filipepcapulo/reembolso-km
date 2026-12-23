@@ -7,7 +7,7 @@ sozinho, com base própria.
 > **Conferência fechada: sim** (23/12/2026) para os **dados**: a base real (`xogeytehjlcowyfmhrmt`, organização
 > "Filipe Capulo - pessoal", conta do dono) recebeu 463 agendas, 16 clientes, 1 config e 6 relatórios, com
 > contagens, KM por mês e hashes por tabela iguais aos da origem. Ainda **não confirmado pelo dono**: primeiro
-> login, push de teste no iPhone e motor da agenda — ver [O que falta](#o-que-falta-para-o-dono). Detalhes em
+> login no iPhone e push de teste — ver [O que falta](#o-que-falta-para-o-dono). Detalhes em
 > `MIGRACAO.md` (só nesta máquina, fora do git, junto com `backup/`).
 
 ## Peças
@@ -47,10 +47,10 @@ PDF** para mandar por e-mail/WhatsApp ou salvar em Arquivos. "Versão para impre
 
 ## O que falta para o dono
 
-1. **Motor da Google Agenda** (código v4.0.0 já publicado, versão 6): no editor do Apps Script "App Reembolso KM"
-   › Configurações do projeto › Propriedades do script, criar `RKM_SUPABASE_URL` = `https://xogeytehjlcowyfmhrmt.supabase.co`
-   e `RKM_SUPABASE_KEY` = chave secreta do projeto (Supabase › Project Settings › API Keys › Secret keys). Depois
-   rodar `instalarMotor` uma vez pelo editor. Sem as propriedades o motor fica parado, sem erro.
+1. ~~Motor da Google Agenda~~ — feito em 23/12: v4.0.1 (versão 7), propriedades gravadas, `instalarMotor` rodado
+   pela conta dona da agenda; primeira sincronização trouxe as agendas de 12 a 23/12 sem apagar nada. O editor
+   precisa estar na conta dona da agenda (o motor recusa outra conta); `diagnostico` mostra conta, endereço e tipo
+   da chave sem revelá-la; `desinstalarMotor` remove gatilhos criados por engano em outra conta.
 2. **Instalar no iPhone e ativar a notificação** (passos acima) e tocar em "Enviar teste". Nenhum push real foi
    entregue a um aparelho ainda.
 3. O envio de e-mail padrão do Supabase é limitado a 2 e-mails por hora: se o link não chegar, esperar antes de
