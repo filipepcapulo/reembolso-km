@@ -56,12 +56,27 @@ PDF** para mandar por e-mail/WhatsApp ou salvar em Arquivos. "Versão para impre
    ```
    O script aplica as migrações, fecha o cadastro, gera o par VAPID (a privada vai direto para os segredos),
    publica a função, cria o dono, copia os dados, confere com a origem e grava o `config.js`.
-2. **Motor da Google Agenda**: no editor do Apps Script "App Reembolso KM" › Configurações do projeto ›
+2. **Publicar o PWA** (o modo automático também não deixou o agente criar o repositório público):
+   ```bash
+   gh auth switch --user filipepcapulo
+   ```
+   ```bash
+   gh repo create filipepcapulo/reembolso-km --public --source . --remote origin --push
+   ```
+   ```bash
+   gh api -X POST repos/filipepcapulo/reembolso-km/pages -f 'source[branch]=main' -f 'source[path]=/'
+   ```
+   ```bash
+   gh auth switch --user filipecapulo-sk
+   ```
+   O repositório precisa ser público para o Pages grátis; o código não tem chave privada nem dado pessoal
+   (`backup/` e `MIGRACAO.md` ficam fora do git).
+3. **Motor da Google Agenda**: no editor do Apps Script "App Reembolso KM" › Configurações do projeto ›
    Propriedades do script, criar `RKM_SUPABASE_URL` (`https://<ref>.supabase.co`) e `RKM_SUPABASE_KEY` (Supabase ›
    Project Settings › API Keys › chave secreta / `service_role`). Publicar o código novo (`motor/Código.js`, com
    `clasp --user sankhya push`) e rodar `instalarMotor` uma vez pelo editor.
-3. **Instalar no iPhone e ativar a notificação** (passos acima) e tocar em "Enviar teste".
-4. Conferir que o e-mail com o código chega (o envio padrão do Supabase é limitado a poucos e-mails por hora e só
+4. **Instalar no iPhone e ativar a notificação** (passos acima) e tocar em "Enviar teste".
+5. Conferir que o e-mail com o código chega (o envio padrão do Supabase é limitado a poucos e-mails por hora e só
    entrega para membros da organização do projeto — por isso o projeto precisa estar na conta do próprio dono).
 
 ## Desenvolvimento e testes
