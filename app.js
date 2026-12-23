@@ -276,7 +276,8 @@
           <button class="botao primario" type="submit"${l.ocupado ? ' disabled' : ''}>${l.modo === 'senha' ? 'Entrar' : 'Enviar código por e-mail'}</button>
           <button class="link" type="button" data-a="loginModo">${l.modo === 'senha' ? 'Entrar com código por e-mail' : 'Entrar com senha'}</button>
         </form>` : `<form class="form" data-f="loginCodigo">
-          <p class="ajuda">Enviamos um código de 6 dígitos para <b>${esc(l.email)}</b>. Ele vale por 1 hora.</p>
+          <p class="ajuda">Enviamos um e-mail para <b>${esc(l.email)}</b>. Ele vale por 1 hora.</p>
+          <p class="ajuda">Se vier um <b>link</b> em vez do código de 6 dígitos: abra o link, vá em Ajustes, defina uma senha e depois entre aqui com e-mail e senha.</p>
           ${campo('Código', 'codigo', '', 'required inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" class="codigo"')}
           <button class="botao primario" type="submit"${l.ocupado ? ' disabled' : ''}>Entrar</button>
           <button class="link" type="button" data-a="loginVoltar">Usar outro e-mail / pedir novo código</button>

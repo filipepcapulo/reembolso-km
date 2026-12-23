@@ -415,10 +415,12 @@ enabled = true
 # and column/key alignment. Set to "null" to emit raw, unformatted SQL.
 # format_options = "{\"keywordCase\":\"upper\",\"indent\":2,\"maxWidth\":180,\"commaStyle\":\"trailing\"}"
 
-# E-mail de entrada com o código de 6 dígitos (no iPhone o link abriria o Safari, não o app instalado).
-[auth.email.template.magic_link]
-subject = "Seu código de acesso - Reembolso KM"
-content_path = "./supabase/templates/codigo.html"
+# E-mail de entrada com o código de 6 dígitos. O plano grátis só aceita modelo próprio com SMTP próprio; sem isso o
+# e-mail padrão traz um link (abre no Safari): entra-se por ele uma vez, define-se a senha em Ajustes e o app
+# instalado passa a entrar com e-mail e senha. Com SMTP configurado, tirar os comentários abaixo.
+# [auth.email.template.magic_link]
+# subject = "Seu código de acesso - Reembolso KM"
+# content_path = "./supabase/templates/codigo.html"
 
 # Aviso diário e teste de push. Sem verify_jwt: o cron manda o próprio token e o teste confere o login do dono.
 [functions.avisos]
